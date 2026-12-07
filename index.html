@@ -620,6 +620,16 @@ body:not(.tournament-mode){
 :root[data-theme=dark] .pill-nav .navbtn.pill-tab[aria-current="page"]{color:#fff}
 @media (max-width:820px){.links{width:100%}.menu-scroll{flex:1}.pill-nav .navbtn.pill-tab{height:38px;padding:0 14px;font-size:14px;gap:6px}.pill-tab svg{width:16px;height:16px}}
 @media (prefers-reduced-motion:reduce){.pill-nav .navbtn.pill-tab{transition:none}}
+:root:not([data-theme=dark]) .third-place{background:linear-gradient(135deg,#fff6ec,#fdebdc);border:1px solid #efc9a8;box-shadow:0 10px 26px -18px rgba(180,110,50,.45)}
+:root:not([data-theme=dark]) .third-place h3{color:#9a5a24}
+:root:not([data-theme=dark]) .third-place .tour-empty,:root:not([data-theme=dark]) .third-place p{color:#8a6a52}
+:root:not([data-theme=dark]) .tour-btn.danger{background:#fff0f2;color:#b4324e;border-color:#f3c3cd}
+:root:not([data-theme=dark]) .tour-btn.light{background:#fff;color:#3d4a66}
+:root:not([data-theme=dark]) .tour-stat.run.record-top{background:#fff1cf;color:#9a6200;border-color:#f1cf7a;box-shadow:none}
+:root:not([data-theme=dark]) .sim-results{background:linear-gradient(135deg,#ffffff,#f3f6ff);border:1px solid var(--line);color:var(--text);box-shadow:0 14px 34px -22px rgba(50,68,110,.45)}
+:root:not([data-theme=dark]) .sim-results h3{color:#b7791f}
+:root:not([data-theme=dark]) .sim-result-row{background:#fff;border:1px solid #e6ecf5;color:var(--text)}
+:root:not([data-theme=dark]) .sim-round-label{color:var(--muted)}
 /* 홈 히어로 가운데 QR 카드 (넓은 화면에서만 표시) */
 .hero-qr{display:none}
 @media(min-width:1000px){
