@@ -10,7 +10,7 @@
 
 ```
 [GitHub Pages: vision.cap89.com]  ──postMessage──  [숨은 iframe: GAS 웹앱 /exec?bridge=1]  ──→  [구글 시트 DB]
-   index.html 한 장 (HTML+CSS+JS)                     Code.gs 서버 함수 14개                   Settings / Players / Matches / Notices
+   index.html 한 장 (HTML+CSS+JS)                     Code.gs 서버 함수 16개                   Settings / Players / Matches / Notices
 ```
 
 | 구분 | 위치 | 설명 |
@@ -100,7 +100,7 @@
 
 | 공개 | 관리자 (토큰 필요) |
 |---|---|
-| `getPublic`, `register`, `login`, `logout` | `getAdmin`, `saveSettings`, `changePassword`, `upsertPlayer`, `removePlayer`, `upsertNotice`, `removeNotice`, `generateBracket`, `resetBracket`, `saveMatch` |
+| `getPublic`, `register`, `login`, `logout`, `findMyApplication`, `updateMyApplication`(참가자 본인 수정: 닉네임+전화번호 확인, 10분에 8회 실패 시 잠금, 접수 마감·대진표 확정 후 불가) | `getAdmin`, `saveSettings`, `changePassword`, `upsertPlayer`, `removePlayer`, `upsertNotice`, `removeNotice`, `generateBracket`, `resetBracket`, `saveMatch` |
 
 ### 성능·안정성 장치 (2026-12-07 적용)
 - **공개 데이터 캐시**: `getPublic` 결과를 `CacheService`에 5분 저장. 저장·삭제(`withLock_`)가 끝나거나 시트를 직접 수정(`onEdit`)하면 즉시 지워집니다.
@@ -149,6 +149,7 @@ GitHub Pages가 1~2분 안에 반영합니다(캐시 최대 10분). 강력 새�
 
 | 날짜 | 내용 |
 |---|---|
+| 2026-12-07 (2) | 상단 메뉴 아이콘 알약 탭+슬라이드 표시, 대회 안내 카드형 리디자인, 대진표·경기 결과 밝은 톤 통일 및 20초 자동 갱신, 홈 QR 코드, 로고 클릭 시 홈, 참가자 본인 신청 수정(GAS 배포 버전 40) |
 | 2026-12-07 | 상단 메뉴를 Lucian #416 젤리 탭으로 교체(모바일 가로 스크롤), 첫 로딩 화면을 Lucian #080 궤도 스피너 + 차오르는 진행 막대로 교체 / 테스트 참가자 31명·테스트 공지 2건 삭제(백업 시트 보관), 공지 오타 수정 / 대회명 통일, 미사용 설정 키(`subtitle`, `organizerSms`, `awardPolicyTitle`, `awardPolicyBody`) 정리 / 비밀번호 해시 저장 / 공개 데이터 캐시·실행 내 재사용·열 구조 확인 1회로 속도 개선 / 핸디 시드 대진 배정 / GAS 단독 주소 접속 시 vision.cap89.com 안내 / 프론트: 브라우저 스냅샷, 포스터 우선 로딩, Noto Sans 웹폰트 제거(Pretendard 사용), CAP89 스타일·Lucian 토큰 정리, README 추가 |
 | 2026-10 | 최초 구축 (Lucian #048 탭, #256, CAP89 색상, 32강 대진표, 시상 통계) |
 
