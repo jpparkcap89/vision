@@ -549,6 +549,59 @@ body:not(.tournament-mode){
 #app>*{animation:cap89In .5s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){#app>*{animation:none}.card:hover{transform:none}}
 </style><style>
+/* 대회 안내 리디자인: 알약 탭 + 카드형 정보 */
+.g-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}.g-title h2{margin:0!important}.g-title p{margin:0;font-size:14px}
+.guide-tablist{display:inline-flex!important;gap:6px!important;padding:6px!important;border:0!important;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(59,99,246,.08),0 10px 28px rgba(50,68,110,.08);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.guide-tablist::-webkit-scrollbar{display:none}
+.guide-tab{display:inline-flex!important;align-items:center;gap:7px;min-height:44px!important;padding:0 18px!important;border-radius:999px!important;font-size:15px!important;font-weight:700!important;color:#4a5670!important;transition:background .25s,color .25s,box-shadow .25s!important}
+.guide-tab:hover{background:#f1f4fb;color:var(--text)!important}
+.guide-tab[aria-selected=true]{color:#fff!important;background:linear-gradient(135deg,#5b7cff,#3b63f6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(59,99,246,.7)}
+.guide-tab[aria-selected=true][data-color=mint]{background:linear-gradient(135deg,#43c3a3,#1f9f86);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(31,159,134,.7)}
+.guide-tab[aria-selected=true][data-color=peach]{background:linear-gradient(135deg,#ffb35c,#f08a24);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(240,138,36,.7)}
+.guide-tab[aria-selected=true][data-color=pink]{background:linear-gradient(135deg,#ff8fb1,#e8578a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(232,87,138,.7)}
+.guide-tab:focus-visible{outline:3px solid #9db4ff!important;outline-offset:2px!important}
+.g-tab-ico{font-size:17px;line-height:1}
+.guide-tab-content{margin-top:18px!important}
+.guide-tab-panel .guide-box{min-height:0!important;border-top-width:1px!important;border-radius:24px!important;background:linear-gradient(160deg,var(--surface,#fff) 0%,var(--guide-pale) 100%)!important;box-shadow:0 14px 34px -20px rgba(50,68,110,.35)!important}
+.guide-tab-panel .guide-heading span{font-size:22px!important}
+.g-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g-fact{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--surface,#fff);border:1px solid var(--guide-bg);transition:transform .2s,box-shadow .2s}
+.g-fact:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(50,68,110,.4)}
+.g-fact.wide{grid-column:1/-1}
+.g-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--guide-pale);font-size:22px}
+.g-fact small{display:block;font-size:13px;font-weight:800;color:var(--guide-text);letter-spacing:.02em}
+.g-fact strong{display:block;font-size:17px;font-weight:700;color:var(--text);overflow-wrap:anywhere;line-height:1.5}
+.g-link{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:var(--guide-text);background:var(--guide-pale);padding:3px 10px;border-radius:999px}
+.g-link:hover{filter:brightness(.95)}
+.g-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 22px;border-radius:20px;background:var(--surface,#fff);border:1px solid var(--guide-bg);margin-bottom:20px}
+.g-hero small{display:block;font-size:14px;font-weight:800;color:var(--guide-text)}
+.g-hero strong{display:block;font-size:30px;font-weight:850;letter-spacing:-.03em;color:var(--text);line-height:1.25}
+.g-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--guide-pale);color:var(--guide-text);font-weight:800;font-size:14px;border:1px solid var(--guide-bg)}
+.g-sub{margin:0 0 10px;font-size:15px;color:var(--guide-text)}
+.g-checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.g-checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.7}
+.g-checks li span{display:grid;place-items:center;flex:none;width:26px;height:26px;margin-top:2px;border-radius:50%;background:var(--guide-bg);color:var(--guide-text);font-weight:900;font-size:14px}
+.g-prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.g-prize{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--guide-bg)}
+.g-prize.top{background:linear-gradient(135deg,var(--surface,#fff),var(--guide-pale))}
+.g-medal{font-size:24px;line-height:1}
+.g-prize-name{font-weight:750;color:var(--text);white-space:nowrap}
+.g-prize b{margin-left:auto;font-size:17px;color:var(--guide-text);white-space:nowrap}
+.g-rules{display:grid;gap:10px}
+.g-rule{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--guide-bg)}
+.g-rule p{margin:0;font-size:17px;line-height:1.7;white-space:normal!important}
+.g-rule p b{color:var(--guide-text)}
+.g-num{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#ff8fb1,#e8578a);color:#fff;font-weight:850;font-size:15px}
+.g-rule-note{margin:-4px 0 0 44px;padding:8px 14px;border-radius:12px;background:var(--guide-pale);color:var(--guide-text);font-size:15px;font-weight:650;border:1px dashed var(--guide-bg)}
+.g-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:16px 20px;border-radius:20px;background:linear-gradient(120deg,#eef3ff,#e9f8f3);border:1px solid rgba(59,99,246,.12)}
+.g-cta span{font-weight:650;color:var(--text)}
+:root[data-theme=dark] .guide-tablist{background:rgba(255,255,255,.07)}
+:root[data-theme=dark] .guide-tab{color:#c4cee6!important}
+:root[data-theme=dark] .guide-tab:hover{background:rgba(123,155,255,.16)}
+:root[data-theme=dark] .guide-tab[aria-selected=true]{color:#fff!important}
+:root[data-theme=dark] .g-cta{background:linear-gradient(120deg,#1b2540,#14302b)}
+@media(max-width:650px){.g-facts{grid-template-columns:1fr}.g-fact strong{font-size:16px}.g-hero strong{font-size:25px}.guide-tab{padding:0 14px!important;font-size:14px!important;min-height:40px!important}.g-checks li,.g-rule p{font-size:16px}.g-rule-note{margin-left:0}.g-cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.g-fact{transition:none}}
 /* 상단 메뉴: 흰 캡슐 안에 아이콘+글자 알약 버튼, 현재 메뉴는 파란 그라데이션으로 채움 */
 .links{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
 .menu-scroll{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 4px}
@@ -567,6 +620,26 @@ body:not(.tournament-mode){
 :root[data-theme=dark] .pill-nav .navbtn.pill-tab[aria-current="page"]{color:#fff}
 @media (max-width:820px){.links{width:100%}.menu-scroll{flex:1}.pill-nav .navbtn.pill-tab{height:38px;padding:0 14px;font-size:14px;gap:6px}.pill-tab svg{width:16px;height:16px}}
 @media (prefers-reduced-motion:reduce){.pill-nav .navbtn.pill-tab{transition:none}}
+/* 부드럽게 미끄러지는 선택 표시 */
+.pill-nav .navbtn.pill-tab[data-page=admin]{width:42px;padding:0;justify-content:center}
+.pill-nav .navbtn.pill-tab[data-page=admin] svg{width:20px;height:20px}
+@media (max-width:820px){.pill-nav .navbtn.pill-tab[data-page=admin]{width:38px}}
+.pill-nav,.guide-tablist{position:relative}
+.pill-nav .navbtn.pill-tab,.guide-tab{position:relative;z-index:1}
+.nav-thumb,.g-thumb{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.65,0,.25,1),width .5s cubic-bezier(.65,0,.25,1),background .4s ease,box-shadow .4s ease}
+.nav-thumb.ready,.g-thumb.ready{opacity:1}
+.nav-thumb{background:linear-gradient(135deg,#5b7cff 0%,#3b63f6 55%,#3157e8 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 0 0 2px rgba(59,99,246,.55),0 8px 20px -6px rgba(59,99,246,.6)}
+.pill-nav .navbtn.pill-tab[aria-current="page"]{background:transparent!important;box-shadow:none!important;color:#fff}
+.pill-nav .navbtn.pill-tab{transition:color .35s ease,background .25s}
+.pill-nav .navbtn.pill-tab[aria-current="page"]:hover{background:transparent!important;color:#fff}
+.g-thumb{background:linear-gradient(135deg,#5b7cff,#3b63f6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(59,99,246,.7)}
+.g-thumb[data-color=mint]{background:linear-gradient(135deg,#43c3a3,#1f9f86);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(31,159,134,.7)}
+.g-thumb[data-color=peach]{background:linear-gradient(135deg,#ffb35c,#f08a24);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(240,138,36,.7)}
+.g-thumb[data-color=lav]{background:linear-gradient(135deg,#7f8cff,#5563e0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(85,99,224,.7)}
+.g-thumb[data-color=pink]{background:linear-gradient(135deg,#ff8fb1,#e8578a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 8px 18px -8px rgba(232,87,138,.7)}
+.guide-tab[aria-selected=true],.guide-tab[aria-selected=true][data-color]{background:transparent!important;box-shadow:none!important;color:#fff!important}
+.guide-tab{transition:color .35s ease,background .25s!important}
+@media(prefers-reduced-motion:reduce){.nav-thumb,.g-thumb{transition:none}}
 </style><style>
 /* Lucian UX/UI Prompt #080 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#080
    첫 로딩 화면: 궤도 스피너(행성=3쿠션 공) + 차오르는 진행 막대. 색은 CAP89 토큰. */
@@ -624,7 +697,7 @@ body:not(.tournament-mode){
   <button class="btn loading-retry" id="loadRetry" type="button" hidden>다시 연결하기</button>
  </div>
 </div><div class="cap89-app">
-<header class="top"><div class="wrap nav"><div class="brand"><span class="brandmark">🔴</span><span id="brandTitle" class="fit-title brand-title" aria-label="홈페이지 제목">비전 당구 클럽 동호인 대회</span><button class="pencil brand-pencil" id="brandEdit" onclick="openSettings(['appNameLine1','appNameLine2','appName'])" title="사이트명 수정" aria-label="사이트명 수정">✏️</button></div><nav class="links" aria-label="메인 메뉴"><div class="menu-scroll"><div class="pill-nav" id="menuTabs"><button class="navbtn pill-tab" type="button" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>홈</span></button><button class="navbtn pill-tab" type="button" data-page="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>대회 안내</span></button><button class="navbtn pill-tab" type="button" data-page="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>참가 신청</span></button><button class="navbtn pill-tab" type="button" data-page="players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>참가 현황</span></button><button class="navbtn pill-tab" type="button" data-page="bracket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v6h5"/><path d="M3 17h5v-6"/><path d="M13 11h3"/><path d="M16 6h5v10h-5"/></svg><span>대진표</span></button><button class="navbtn pill-tab" type="button" data-page="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>경기 결과</span></button><button class="navbtn pill-tab" type="button" data-page="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>관리자</span></button></div></div><button id="themeToggle" class="theme-toggle" type="button" aria-label="어두운 화면으로 전환" aria-pressed="false">☾</button></nav></div></header>
+<header class="top"><div class="wrap nav"><div class="brand"><span class="brandmark">🔴</span><span id="brandTitle" class="fit-title brand-title" aria-label="홈페이지 제목">비전 당구 클럽 동호인 대회</span><button class="pencil brand-pencil" id="brandEdit" onclick="openSettings(['appNameLine1','appNameLine2','appName'])" title="사이트명 수정" aria-label="사이트명 수정">✏️</button></div><nav class="links" aria-label="메인 메뉴"><div class="menu-scroll"><div class="pill-nav" id="menuTabs"><span class="nav-thumb" aria-hidden="true"></span><button class="navbtn pill-tab" type="button" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>홈</span></button><button class="navbtn pill-tab" type="button" data-page="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>대회 안내</span></button><button class="navbtn pill-tab" type="button" data-page="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>참가 신청</span></button><button class="navbtn pill-tab" type="button" data-page="players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>참가 현황</span></button><button class="navbtn pill-tab" type="button" data-page="bracket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v6h5"/><path d="M3 17h5v-6"/><path d="M13 11h3"/><path d="M16 6h5v10h-5"/></svg><span>대진표</span></button><button class="navbtn pill-tab" type="button" data-page="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>경기 결과</span></button><button class="navbtn pill-tab" type="button" data-page="admin" aria-label="관리자" title="관리자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><button id="themeToggle" class="theme-toggle" type="button" aria-label="어두운 화면으로 전환" aria-pressed="false">☾</button></nav></div></header>
 <div id="adminbar" class="adminbar hide"><div class="wrap"><strong>✏️ 관리자 편집 모드</strong><span class="muted">카드 위 연필을 클릭해 수정하세요.</span><button class="btn sm secondary" onclick="openSettings()">전체 설정</button><button class="btn sm secondary" onclick="refresh()">새로고침</button><button class="btn sm light" onclick="signout()">로그아웃</button></div></div>
 <main class="wrap" id="app"><div class="empty">대회 정보를 불러오는 중…</div></main><footer><div class="wrap"><strong><span class="carom-mark" role="img" aria-label="3쿠션 공"><i></i><i></i><i></i></span> VISION BILLIARD CLUB</strong><div id="footerText">2026 비전 당구클럽 친목 대회</div></div></footer>
 <div id="taskStage" class="task-stage hide" role="status" aria-live="polite"></div><div id="modalRoot"></div><div id="toast" class="toast hide" role="status" aria-live="polite"></div>
@@ -849,10 +922,19 @@ function focusFirstField(rootSelector){
     }
   }));
 }
-// 현재 메뉴가 좁은 화면에서 가려지면 가운데로 스크롤합니다.
+// 선택 표시(파란 알약)가 이전 메뉴에서 새 메뉴로 부드럽게 미끄러집니다.
+function slideThumb(thumb,t,animate){
+  if(!thumb||!t)return;
+  if(!animate)thumb.style.transition='none';
+  thumb.style.width=t.offsetWidth+'px';thumb.style.height=t.offsetHeight+'px';
+  thumb.style.transform='translate('+t.offsetLeft+'px,'+t.offsetTop+'px)';
+  thumb.classList.add('ready');
+  if(!animate){void thumb.offsetWidth;thumb.style.transition=''}
+}
 function moveMenuThumb(animate=true){
   const tl=$('menuTabs');if(!tl||!tl.offsetParent)return;
   const t=tl.querySelector('[aria-current="page"]');if(!t)return;
+  slideThumb(tl.querySelector('.nav-thumb'),t,animate);
   const sc=tl.closest('.menu-scroll');if(sc&&sc.scrollWidth>sc.clientWidth){const target=t.offsetLeft-(sc.clientWidth-t.offsetWidth)/2;sc.scrollTo({left:Math.max(0,target),behavior:animate?'smooth':'auto'})}
 }
 (function(){const tl=$('menuTabs');if(!tl)return;tl.addEventListener('keydown',e=>{const tabs=[...tl.querySelectorAll('.pill-tab')];const cur=tabs.indexOf(document.activeElement);if(cur<0)return;const n=tabs.length,to=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:e.key==='Home'?0:e.key==='End'?n-1:null;if(to===null)return;e.preventDefault();tabs[(to+n)%n].focus()});
@@ -937,13 +1019,8 @@ function guideItems(value) {
 let guideTabIndex=0;
 function updateGuidePill(animate=true){
   const root=document.getElementById('guideTabs');if(!root)return;
-  const tab=root.querySelector('[aria-selected="true"]'),pill=root.querySelector('.guide-tab-pill');
-  if(!tab||!pill)return;
-  if(!animate)pill.style.transition='none';
-  pill.style.transform='translate('+tab.offsetLeft+'px,'+(tab.offsetTop+tab.offsetHeight-4)+'px)';
-  pill.style.width=tab.offsetWidth+'px';pill.style.height='4px';
-  pill.dataset.color=tab.dataset.color;
-  if(!animate){void pill.offsetWidth;pill.style.transition='';}
+  const tab=root.querySelector('[aria-selected="true"]'),th=root.querySelector('.g-thumb');
+  if(!tab||!th)return;th.dataset.color=tab.dataset.color;slideThumb(th,tab,animate);
 }
 function selectGuideTab(index,focus=false){
   const root=document.getElementById('guideTabs');if(!root)return;
@@ -974,22 +1051,52 @@ document.addEventListener('pointercancel',()=>{guideTouchStart=null;});
 function guidePanel(titleKey,defaultTitle,content,keys,color){
   return editable('<h3 class="guide-heading"><span>'+E(val(titleKey)||defaultTitle)+'</span></h3>'+content,[titleKey].concat(keys),'panel guide-box '+color);
 }
-function guide(){
-  const overview=guideItems(['일시: '+val('date')+' '+val('time')+'~','주최: '+val('organizer'),'장소: '+val('venue'),'주소: '+val('address'),'문의: '+val('phone')].join('\n'));
-  const qualification='<div class="guide-emphasis"><small>참가비</small><strong>'+E(val('entryFee')||'추후 안내')+'</strong></div>'+guideItems(val('eligibility'))+'<p class="guide-capacity">모집 정원: '+E(val('capacity')||'미정')+'</p>';
-  const awardRules=editable('<h3>'+E(val('specialAwardTitle')||'특별상 시상 기준')+'</h3><p>'+lines(val('specialAwardRules'))+'</p>',['specialAwardTitle','specialAwardRules'],'award-rules');
-  const awards='<div class="guide-emphasis"><small>총상금</small><strong>'+E(val('prizeTotal')||'추후 안내')+'</strong></div>'+guideItems(val('prizeDetail'))+awardRules;
-  const data=[
-    ['대회 개요','guideOverviewTitle',overview,['date','time','organizer','venue','address','phone'],'mint','01'],
-    ['참가 자격 및 참가비','guideEligibilityTitle',qualification,['eligibility','entryFee','capacity'],'peach','02'],
-    ['시상 내역','guideAwardsTitle',awards,['prizeTotal','prizeDetail'],'lav','03'],
-    ['경기 규정','guideRulesTitle',guideItems(val('rules')),['rules'],'pink','04']
+function gSplit(line){const m=String(line).match(/^([^:：]{1,14})[:：]\s*(.+)$/);return m?[m[1].trim(),m[2].trim()]:null}
+function gLines(v){return String(v||'').split('\n').map(x=>x.trim()).filter(Boolean)}
+function guideFacts(){
+  const tel=String(val('phone')||'').replace(/[^0-9+]/g,'');
+  const addr=val('address');
+  const facts=[
+    ['📅','일시',(val('date')||'추후 안내')+(val('time')?' · '+val('time')+'~':''),''],
+    ['🏢','주최',val('organizer')||'추후 안내',''],
+    ['📍','장소',val('venue')||'추후 안내',''],
+    ['☎️','문의',val('phone')||'추후 안내',tel?'<a class="g-link" href="tel:'+E(tel)+'">전화 걸기</a>':''],
+    ['🗺️','주소',addr||'추후 안내',addr?'<a class="g-link" href="https://map.naver.com/p/search/'+encodeURIComponent(addr)+'" target="_blank" rel="noopener">지도 보기 ↗</a>':'']
   ];
-  const tabs=data.map((d,i)=>'<button class="guide-tab" id="guideTab'+i+'" role="tab" type="button" aria-selected="'+(i===guideTabIndex)+'" aria-controls="guidePanel'+i+'" tabindex="'+(i===guideTabIndex?0:-1)+'" data-color="'+d[4]+'" onclick="selectGuideTab('+i+')" onkeydown="guideTabKey(event,'+i+')"><span>'+E(val(d[1])||d[0])+'</span></button>').join('');
-  const panels=data.map((d,i)=>'<div class="guide-tab-panel'+(i===guideTabIndex?' guide-enter':'')+'" id="guidePanel'+i+'" role="tabpanel" aria-labelledby="guideTab'+i+'"'+(i===guideTabIndex?'':' hidden')+'>'+guidePanel(d[1],d[0],d[2],d[3],'guide-'+d[4])+'</div>').join('');
+  return '<div class="g-facts">'+facts.map((f,i)=>'<div class="g-fact'+(i===4?' wide':'')+'"><span class="g-ico" aria-hidden="true">'+f[0]+'</span><div><small>'+f[1]+'</small><strong>'+E(f[2])+'</strong>'+f[3]+'</div></div>').join('')+'</div>';
+}
+function guideChecks(v){const l=gLines(v);return l.length?'<ul class="g-checks">'+l.map(x=>'<li><span aria-hidden="true">✓</span>'+E(x.replace(/^★\s*/,''))+'</li>').join('')+'</ul>':'<p class="muted">추후 안내합니다.</p>'}
+function guidePrizes(v){
+  const l=gLines(v);if(!l.length)return '<p class="muted">추후 안내합니다.</p>';
+  const medal=t=>/^1\s*등|우승/.test(t)?'🥇':/^2\s*등|준우승/.test(t)?'🥈':/^3\s*등/.test(t)?'🥉':'🎖️';
+  return '<div class="g-prizes">'+l.map(x=>{const p=gSplit(x)||(x.match(/^(\d+\s*등|[^0-9]+?상)\s+(.+)$/)||[0,x,'']).slice(1);const top=/^[123]\s*등|우승/.test(p[0]);return '<div class="g-prize'+(top?' top':'')+'"><span class="g-medal" aria-hidden="true">'+medal(p[0])+'</span><span class="g-prize-name">'+E(p[0])+'</span><b>'+E(p[1])+'</b></div>'}).join('')+'</div>';
+}
+function guideRules(v){
+  const l=gLines(v);if(!l.length)return '<p class="muted">추후 안내합니다.</p>';
+  let n=0,out='';
+  for(const x of l){
+    if(/^(예\)|예시|ex\)|※|-)/i.test(x)||/\s=\s/.test(x)){out+='<div class="g-rule-note">'+E(x)+'</div>';continue}
+    n++;const p=gSplit(x);
+    out+='<div class="g-rule"><span class="g-num">'+n+'</span><p>'+(p?'<b>'+E(p[0])+'</b> '+E(p[1]):E(x))+'</p></div>';
+  }
+  return '<div class="g-rules">'+out+'</div>';
+}
+function guideCta(){return '<div class="g-cta"><span>준비되셨나요? 마감 전 신청해 주세요'+(val('deadline')?' · <b>'+E(val('deadline'))+' 마감</b>':'')+'</span><button class="btn" type="button" onclick="nav(\'apply\')">참가 신청하기 ↗</button></div>'}
+function guide(){
+  const qualification='<div class="g-hero"><div><small>참가비</small><strong>'+E(val('entryFee')||'추후 안내')+'</strong></div><span class="g-chip">👥 모집 정원 '+E(val('capacity')||'미정')+'명</span></div><h4 class="g-sub">이런 분이 참가할 수 있어요</h4>'+guideChecks(val('eligibility'));
+  const awardRules=editable('<h3>'+E(val('specialAwardTitle')||'특별상 시상 기준')+'</h3><p>'+lines(val('specialAwardRules'))+'</p>',['specialAwardTitle','specialAwardRules'],'award-rules');
+  const awards='<div class="g-hero"><div><small>총상금</small><strong>'+E(val('prizeTotal')||'추후 안내')+'</strong></div><span class="g-chip">🏆 순위별 시상</span></div>'+guidePrizes(val('prizeDetail'))+(val('specialAwardRules')||token?awardRules:'');
+  const data=[
+    ['대회 개요','guideOverviewTitle',guideFacts(),['date','time','organizer','venue','address','phone'],'mint','🗓️'],
+    ['참가 자격 및 참가비','guideEligibilityTitle',qualification,['eligibility','entryFee','capacity'],'peach','🎟️'],
+    ['시상 내역','guideAwardsTitle',awards,['prizeTotal','prizeDetail'],'lav','🏆'],
+    ['경기 규정','guideRulesTitle',guideRules(val('rules')),['rules'],'pink','🎱']
+  ];
+  const tabs=data.map((d,i)=>'<button class="guide-tab" id="guideTab'+i+'" role="tab" type="button" aria-selected="'+(i===guideTabIndex)+'" aria-controls="guidePanel'+i+'" tabindex="'+(i===guideTabIndex?0:-1)+'" data-color="'+d[4]+'" onclick="selectGuideTab('+i+')" onkeydown="guideTabKey(event,'+i+')"><span class="g-tab-ico" aria-hidden="true">'+d[5]+'</span><span>'+E(val(d[1])||d[0])+'</span></button>').join('');
+  const panels=data.map((d,i)=>'<div class="guide-tab-panel'+(i===guideTabIndex?' guide-enter':'')+'" id="guidePanel'+i+'" role="tabpanel" aria-labelledby="guideTab'+i+'"'+(i===guideTabIndex?'':' hidden')+'>'+guidePanel(d[1],d[0],d[2]+(i===3?'':''),d[3],'guide-'+d[4])+'</div>').join('');
   requestAnimationFrame(()=>updateGuidePill(false));
   const addNotice=token?'<button class="btn sm" onclick="noticeEditor()">+ 공지 추가</button>':'';
-  return '<section class="section guide-section"><h2>📋 대회 안내</h2><div id="guideTabs"><div class="guide-tablist" role="tablist" aria-label="대회 안내 항목"><span class="guide-tab-pill" aria-hidden="true"></span>'+tabs+'</div><div class="guide-tab-content">'+panels+'</div></div></section><section class="section panel"><div class="toolbar"><h2 style="margin:0">📢 공지사항</h2>'+addNotice+'</div>'+noticeList()+(token?adminNoticeList():'')+'</section>';
+  return '<section class="section guide-section"><div class="g-title"><h2>📋 대회 안내</h2><p class="muted">일정·참가 자격·상금·규정을 한눈에 확인하세요.</p></div><div id="guideTabs"><div class="guide-tablist" role="tablist" aria-label="대회 안내 항목"><span class="g-thumb" aria-hidden="true"></span>'+tabs+'</div><div class="guide-tab-content">'+panels+'</div></div>'+(val('registrationOpen')==='FALSE'?'':guideCta())+'</section><section class="section panel"><div class="toolbar"><h2 style="margin:0">📢 공지사항</h2>'+addNotice+'</div>'+noticeList()+(token?adminNoticeList():'')+'</section>';
 }
 
 
@@ -1299,7 +1406,7 @@ function bracket(showResults=false){
 function adminPage(){if(!token)return `<section class="section panel" style="max-width:460px;margin-left:auto;margin-right:auto"><h2>🔐 관리자 로그인</h2><form id="loginForm"><div class="field"><label for="pass">관리자 비밀번호</label><input id="pass" type="password" autocomplete="current-password" required></div><button type="submit" class="btn">로그인</button></form></section>`;return `<section class="section"><h2>⚙ 대회 관리자</h2><div class="grid">${infoCard('전체 신청',db.appliedCount+'명','mint',[])}${infoCard('참가 확정',db.approvedCount+'명','peach',[])}${infoCard('경기 수',db.matches.length+'경기','lav',[])}${infoCard('접수 상태',val('registrationOpen')==='TRUE'?'접수 중':'마감','pink',['registrationOpen'])}</div><div class="panel" style="margin-top:20px"><div class="toolbar"><button class="btn" onclick="openSettings()">✏️ 전체 대회 정보 수정</button><button class="btn secondary" onclick="playerEditor()">+ 선수 등록</button><button class="btn secondary" onclick="noticeEditor()">+ 공지 등록</button><button class="btn secondary" onclick="askBracket('draw')">🎲 대진표 추첨</button>${admin?.role==='admin'?'<button class="btn secondary" onclick="passwordEditor()">🔒 비밀번호 변경</button>':''}</div><p class="muted">다른 메뉴에서 선수 승인, 경기 기록 및 영역별 연필 수정을 진행할 수 있습니다.</p></div>${adminPlayers()}${adminNoticeList()}</section>`}
 function adminPlayers(){if(!token)return '';return `<section class="section panel"><h3>관리자 · 신청자 관리 (${admin?.players?.length||0}명)</h3>${(admin?.players||[]).map(p=>`<div class="rowitem"><div><strong>${E(p.nickname||p.name)}</strong> <span class="chip">${E(p.status)}</span><small>실명: ${E(p.name)}</small><small>핸디 ${E(p.handicap)} · ${E(p.phone)} · ${E(p.club)}</small><small>입금: ${E(p.paymentStatus||'미입력')}${p.paymentStatus==='완료'?' · 입금자 '+E(p.depositorName||'-'):' · 예정일 '+E(p.plannedPaymentDate||'-')}</small></div><div class="player-actions"><button class="btn sm secondary" onclick="messageEditor('${E(p.id)}')">✉ 문자</button><button class="btn sm secondary" onclick="playerEditor('${E(p.id)}')">✏️ 편집</button></div></div>`).join('')||'<p>아직 신청자가 없습니다.</p>'}</section>`}
 function adminNoticeList(){if(!token)return '';return `<section class="section panel"><h3>관리자 · 공지 관리</h3>${(admin?.notices||[]).map(n=>`<div class="rowitem"><span>${E(n.title)} <small>${n.visible==='TRUE'?'공개':'비공개'}</small></span><button class="btn sm secondary" onclick="noticeEditor('${E(n.id)}')">✏️ 편집</button></div>`).join('')||'<p>등록된 공지가 없습니다.</p>'}</section>`}
-function render(){if(!db)return;document.body.classList.toggle('tournament-mode',page==='bracket');document.body.classList.toggle('admin-on',!!token);$('adminbar').classList.toggle('hide',!token);$('app').innerHTML=({home,guide,apply:application,players,bracket,results:()=>bracket(true),admin:adminPage}[page]||home)();$('footerText').textContent=val('appName')+' · '+val('organizer');$('brandTitle').innerHTML=titleMarkup('appNameLine1','appNameLine2','appName');document.title=val('appName')||'비전 당구 클럽 동호인 대회';requestAnimationFrame(fitVisibleTitles);requestAnimationFrame(()=>moveMenuThumb(false));if(page==='bracket')requestAnimationFrame(()=>requestAnimationFrame(drawTourConnectors));}
+function render(){if(!db)return;requestAnimationFrame(()=>{const th=document.querySelector('.nav-thumb');if(th&&!th.classList.contains('ready'))moveMenuThumb(false)});document.body.classList.toggle('tournament-mode',page==='bracket');document.body.classList.toggle('admin-on',!!token);$('adminbar').classList.toggle('hide',!token);$('app').innerHTML=({home,guide,apply:application,players,bracket,results:()=>bracket(true),admin:adminPage}[page]||home)();$('footerText').textContent=val('appName')+' · '+val('organizer');$('brandTitle').innerHTML=titleMarkup('appNameLine1','appNameLine2','appName');document.title=val('appName')||'비전 당구 클럽 동호인 대회';requestAnimationFrame(fitVisibleTitles);requestAnimationFrame(()=>moveMenuThumb(false));if(page==='bracket')requestAnimationFrame(()=>requestAnimationFrame(drawTourConnectors));}
 // 마지막으로 받은 공개 데이터를 브라우저에 저장해 두고, 다음 방문 때 먼저 보여 준 뒤 최신 데이터로 바꿉니다.
 const PUBLIC_SNAPSHOT_KEY='vision:public:v1',PUBLIC_SNAPSHOT_MAX_AGE=24*60*60*1000;
 function readPublicSnapshot(){try{const raw=localStorage.getItem(PUBLIC_SNAPSHOT_KEY);if(!raw)return null;const x=JSON.parse(raw);return x&&x.data&&Date.now()-x.savedAt<PUBLIC_SNAPSHOT_MAX_AGE?x.data:null}catch(_){return null}}
