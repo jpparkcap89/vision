@@ -632,6 +632,12 @@ body:not(.tournament-mode){
 :root:not([data-theme=dark]) .sim-round-label{color:var(--muted)}
 .me-status{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;margin-bottom:8px;border-radius:14px;background:linear-gradient(120deg,#eef3ff,#e9f8f3);border:1px solid rgba(59,99,246,.12)}
 .me-status span{font-size:13px;color:var(--muted);font-weight:700}.me-status b{font-size:15px}
+.g-date{background:linear-gradient(90deg,#1f9f86,#3b63f6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:850;font-size:19px;letter-spacing:-.01em}
+.g-wd{display:inline-block;vertical-align:2px;margin:0 2px 0 4px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800;background:#e0f5ee;color:#1a8a70;border:1px solid #bfe8da}
+.g-wd.sun{background:#ffe9ee;color:#d6456f;border-color:#f8c6d3}
+.g-wd.sat{background:#e8eeff;color:#3b63f6;border-color:#cdd9fd}
+.g-time{color:var(--text)}
+:root[data-theme=dark] .g-date{background:linear-gradient(90deg,#7fe3c9,#9db4ff);-webkit-background-clip:text;background-clip:text}
 /* 홈 히어로 가운데 QR 카드 (넓은 화면에서만 표시) */
 .hero-qr{display:none}
 @media(min-width:1000px){
@@ -1151,18 +1157,23 @@ function guidePanel(titleKey,defaultTitle,content,keys,color){
 }
 function gSplit(line){const m=String(line).match(/^([^:：]{1,14})[:：]\s*(.+)$/);return m?[m[1].trim(),m[2].trim()]:null}
 function gWeekday(d){const m=String(d||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m)return '';return ' ('+'일월화수목금토'[new Date(+m[1],+m[2]-1,+m[3]).getDay()]+')'}
+function gDateHtml(){
+  const d=val('date'),t=val('time');if(!d)return '추후 안내';
+  const w=gWeekday(d).replace(/[ ()]/g,'');
+  return '<span class="g-date">'+E(d)+'</span>'+(w?' <span class="g-wd'+(w==='일'?' sun':w==='토'?' sat':'')+'">'+w+'요일</span>':'')+(t?' <span class="g-time">· '+E(t)+'~</span>':'');
+}
 function gLines(v){return String(v||'').split('\n').map(x=>x.trim()).filter(Boolean)}
 function guideFacts(){
   const tel=String(val('phone')||'').replace(/[^0-9+]/g,'');
   const addr=val('address');
   const facts=[
-    ['📅','일시',(val('date')?val('date')+gWeekday(val('date')):'추후 안내')+(val('time')?' · '+val('time')+'~':''),''],
+    ['📅','일시',null,''],
     ['🏢','주최',val('organizer')||'추후 안내',''],
     ['📍','장소',val('venue')||'추후 안내',''],
     ['☎️','문의',val('phone')||'추후 안내',tel?'<a class="g-link" href="tel:'+E(tel)+'">전화 걸기</a>':''],
     ['🗺️','주소',addr||'추후 안내',addr?'<a class="g-link" href="https://map.naver.com/p/search/'+encodeURIComponent(addr)+'" target="_blank" rel="noopener">지도 보기 ↗</a>':'']
   ];
-  return '<div class="g-facts">'+facts.map((f,i)=>'<div class="g-fact'+(i===4?' wide':'')+'"><span class="g-ico" aria-hidden="true">'+f[0]+'</span><div><small>'+f[1]+'</small><strong>'+E(f[2])+'</strong>'+f[3]+'</div></div>').join('')+'</div>';
+  return '<div class="g-facts">'+facts.map((f,i)=>'<div class="g-fact'+(i===4?' wide':'')+'"><span class="g-ico" aria-hidden="true">'+f[0]+'</span><div><small>'+f[1]+'</small><strong>'+(f[2]===null?gDateHtml():E(f[2]))+'</strong>'+f[3]+'</div></div>').join('')+'</div>';
 }
 function guideChecks(v){const l=gLines(v);return l.length?'<ul class="g-checks">'+l.map(x=>'<li><span aria-hidden="true">✓</span>'+E(x.replace(/^★\s*/,''))+'</li>').join('')+'</ul>':'<p class="muted">추후 안내합니다.</p>'}
 function guidePrizes(v){
