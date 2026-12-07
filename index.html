@@ -663,8 +663,9 @@ body:not(.tournament-mode){
 :root[data-theme=dark] .set-card{background:rgba(255,255,255,.05)}
 :root[data-theme=dark] .set-note{background:rgba(123,155,255,.1);color:#c4cee6}
 @media(max-width:650px){.admin-tab{padding:8px 12px;font-size:13px}}
+.sim-tool.test-tool{border-color:#f3d6a8;background:linear-gradient(135deg,#fffaf1,#f3f6ff)}
 .sim-tool{margin-top:16px;padding:20px;border-radius:22px;border:1px solid #bfe8da;background:linear-gradient(135deg,#f3fcf8,#eef3ff)}
-.sim-tool-head{display:flex;gap:14px;align-items:flex-start}.sim-tool-head b{display:block;font-size:17px}.sim-tool-head small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
+.sim-tool-head{display:flex;gap:14px;align-items:flex-start}.sim-tool-head>div>b{display:block;font-size:17px}.sim-tool-head small b{color:#b5651d}.sim-tool-head small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
 .sim-tool-opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .sim-opt{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;cursor:pointer}
 .sim-opt input[type=radio]{accent-color:var(--primary);width:16px;height:16px}
@@ -1574,7 +1575,7 @@ function bracket(showResults=false){
  ${arr.length?`<div class="tour-legend"><span><i class="tour-dot done"></i>경기 완료</span><span><i class="tour-dot live"></i>진행 중</span><span><i class="tour-dot pending"></i>경기 전·진출 대기</span><span><i class="tour-dot bye"></i>부전승 자동 진출</span></div><div class="tour-track"><div class="tour-grid" id="tourGrid"><svg id="tourSvg" class="tour-connectors" aria-hidden="true"></svg>${rounds.map(r=>`<div class="tour-round"><div class="tour-round-title">${['32강','16강','8강','4강','결승'][r-1]}</div><div class="tour-matches">${arr.filter(m=>+m.round===r).map(m=>`<div id="tour-match-${r}-${m.slot}" class="tour-match state-${matchVisualState(m).type}"><div class="tour-match-label" style="display:flex;gap:8px;align-items:center">${r}라운드 · ${+m.slot+1}경기 <span class="tour-match-state">${matchVisualState(m).label}</span></div>${slotView(m.player1,m,true)}${slotView(m.player2,m,false)}${token&&!simulation&&m.player1&&m.player2&&!String(m.player1).startsWith('BYE_')&&!String(m.player2).startsWith('BYE_')?`<button onclick="matchEditor('${E(m.id)}')">✏️ 승자 / 점수 등록</button>`:''}</div>`).join('')}</div></div>`).join('')}<div class="tour-round" style="justify-content:center"><div class="tour-round-title">CHAMPION</div><div id="tour-champion" class="tour-champ">🏆<br>${E(champion||'우승자 대기')}</div></div></div></div>`:`<div class="tour-empty">대진표가 아직 생성되지 않았습니다.${token?' 위의 참가자 불러오기 버튼으로 대진표를 생성하세요.':' 관리자가 참가 확정 후 공개할 예정입니다.'}</div>`}
  <div class="tour-note">※ 부전승은 별도 경기 없이 자동 진출합니다. 대진표 수정 및 경기 결과 입력은 관리자만 가능합니다.</div></div>`
 }
-function adminPage(){if(!token)return `<section class="section panel" style="max-width:460px;margin-left:auto;margin-right:auto"><h2>🔐 관리자 로그인</h2><form id="loginForm"><div class="field"><label for="pass">관리자 비밀번호</label><input id="pass" type="password" autocomplete="current-password" required></div><button type="submit" class="btn">로그인</button></form></section>`;return `<section class="section"><h2>⚙ 대회 관리자</h2><div class="grid">${infoCard('전체 신청',db.appliedCount+'명','mint',[])}${infoCard('참가 확정',db.approvedCount+'명','peach',[])}${infoCard('경기 수',db.matches.length+'경기','lav',[])}${infoCard('접수 상태',val('registrationOpen')==='TRUE'?'접수 중':'마감','pink',['registrationOpen'])}</div><div class="admin-tabs" role="tablist" aria-label="관리 메뉴">${[['players','👥 참가자 관리'],['notices','📢 공지 관리'],['settings','⚙️ 대회 설정'],['tools','🧰 운영 도구']].map(t=>`<button type="button" role="tab" class="admin-tab" aria-selected="${adminTab===t[0]}" onclick="setAdminTab('${t[0]}')">${t[1]}</button>`).join('')}</div><div class="admin-pane">${adminTab==='players'?`<div class="toolbar"><button class="btn" onclick="playerEditor()">+ 선수 등록</button></div>${adminPlayers()}`:adminTab==='notices'?`<div class="toolbar"><button class="btn" onclick="noticeEditor()">+ 공지 등록</button></div>${adminNoticeList()}`:adminTab==='settings'?`<p class="muted" style="margin-top:0">분류를 눌러 해당 설정만 수정하세요. 각 화면의 ✏️ 연필 버튼으로도 바로 고칠 수 있습니다.</p>${adminSettingsCards()}`:`<div class="panel"><div class="toolbar"><button class="btn" onclick="openSettings()">✏️ 전체 대회 정보 수정</button><button class="btn secondary" onclick="askBracket('draw')">🎲 대진표 추첨</button>${admin?.role==='admin'?'<button class="btn secondary" onclick="passwordEditor()">🔒 비밀번호 변경</button>':''}</div><p class="muted">대진표 추첨, 비밀번호 변경 등 운영 도구입니다. 경기 기록은 대진표 화면에서 입력합니다.</p></div>${simToolCard()}`}</div></section>`}
+function adminPage(){if(!token)return `<section class="section panel" style="max-width:460px;margin-left:auto;margin-right:auto"><h2>🔐 관리자 로그인</h2><form id="loginForm"><div class="field"><label for="pass">관리자 비밀번호</label><input id="pass" type="password" autocomplete="current-password" required></div><button type="submit" class="btn">로그인</button></form></section>`;return `<section class="section"><h2>⚙ 대회 관리자</h2><div class="grid">${infoCard('전체 신청',db.appliedCount+'명','mint',[])}${infoCard('참가 확정',db.approvedCount+'명','peach',[])}${infoCard('경기 수',db.matches.length+'경기','lav',[])}${infoCard('접수 상태',val('registrationOpen')==='TRUE'?'접수 중':'마감','pink',['registrationOpen'])}</div><div class="admin-tabs" role="tablist" aria-label="관리 메뉴">${[['players','👥 참가자 관리'],['notices','📢 공지 관리'],['settings','⚙️ 대회 설정'],['tools','🧰 운영 도구']].map(t=>`<button type="button" role="tab" class="admin-tab" aria-selected="${adminTab===t[0]}" onclick="setAdminTab('${t[0]}')">${t[1]}</button>`).join('')}</div><div class="admin-pane">${adminTab==='players'?`<div class="toolbar"><button class="btn" onclick="playerEditor()">+ 선수 등록</button></div>${adminPlayers()}`:adminTab==='notices'?`<div class="toolbar"><button class="btn" onclick="noticeEditor()">+ 공지 등록</button></div>${adminNoticeList()}`:adminTab==='settings'?`<p class="muted" style="margin-top:0">분류를 눌러 해당 설정만 수정하세요. 각 화면의 ✏️ 연필 버튼으로도 바로 고칠 수 있습니다.</p>${adminSettingsCards()}`:`<div class="panel"><div class="toolbar"><button class="btn" onclick="openSettings()">✏️ 전체 대회 정보 수정</button><button class="btn secondary" onclick="askBracket('draw')">🎲 대진표 추첨</button>${admin?.role==='admin'?'<button class="btn secondary" onclick="passwordEditor()">🔒 비밀번호 변경</button>':''}</div><p class="muted">대진표 추첨, 비밀번호 변경 등 운영 도구입니다. 경기 기록은 대진표 화면에서 입력합니다.</p></div>${simToolCard()}${testPlayerCard()}`}</div></section>`}
 function adminPlayers(){if(!token)return '';return `<section class="section panel"><h3>관리자 · 신청자 관리 (${admin?.players?.length||0}명)</h3>${(admin?.players||[]).map(p=>`<div class="rowitem"><div><strong>${E(p.nickname||p.name)}</strong> <span class="chip">${E(p.status)}</span><small>실명: ${E(p.name)}</small><small>핸디 ${E(p.handicap)} · ${E(p.phone)} · ${E(p.club)}</small><small>입금: ${E(p.paymentStatus||'미입력')}${p.paymentStatus==='완료'?' · 입금자 '+E(p.depositorName||'-'):' · 예정일 '+E(p.plannedPaymentDate||'-')}</small></div><div class="player-actions"><button class="btn sm secondary" onclick="messageEditor('${E(p.id)}')">✉ 문자</button><button class="btn sm secondary" onclick="playerEditor('${E(p.id)}')">✏️ 편집</button></div></div>`).join('')||'<p>아직 신청자가 없습니다.</p>'}</section>`}
 function adminNoticeList(){if(!token)return '';return `<section class="section panel"><h3>관리자 · 공지 관리</h3>${(admin?.notices||[]).map(n=>`<div class="rowitem"><span>${E(n.title)} <small>${n.visible==='TRUE'?'공개':'비공개'}</small></span><button class="btn sm secondary" onclick="noticeEditor('${E(n.id)}')">✏️ 편집</button></div>`).join('')||'<p>등록된 공지가 없습니다.</p>'}</section>`}
 function render(){if(!db)return;requestAnimationFrame(()=>{const th=document.querySelector('.nav-thumb');if(th&&!th.classList.contains('ready'))moveMenuThumb(false);updateLiveBadge()});document.body.classList.toggle('tournament-mode',page==='bracket');document.body.classList.toggle('admin-on',!!token);$('adminbar').classList.toggle('hide',!token);$('app').innerHTML=({home,guide,apply:application,players,bracket,results:()=>bracket(true),admin:adminPage}[page]||home)();$('footerText').textContent=val('appName')+' · '+val('organizer');$('brandTitle').innerHTML=titleMarkup('appNameLine1','appNameLine2','appName');document.title=val('appName')||'비전 당구 클럽 동호인 대회';requestAnimationFrame(fitVisibleTitles);if(page==='bracket')requestAnimationFrame(()=>requestAnimationFrame(drawTourConnectors));}
@@ -1660,6 +1661,42 @@ function startVirtualSimulation(auto){
  nav('bracket');
  toast('🧪 가상 대진표를 만들었습니다. 실제 대진표와 시트에는 저장되지 않습니다.');
  if(auto)setTimeout(()=>{if(simulation&&!simTimer)simTimer=setInterval(()=>{if(simulation)advanceSimulation()},260),render()},700);
+}
+// 관리자 운영 도구: 테스트 참가자 생성·일괄 삭제 (실제 시트에 저장됨, 소속 클럽 '테스트'로 구분)
+const TEST_CLUB='테스트';
+function isTestPlayer(p){return p&&p.club===TEST_CLUB&&/^테스트/.test(p.nickname||p.name||'')}
+function testPlayerCard(){
+ const n=(admin?.players||[]).filter(isTestPlayer).length;
+ return `<div class="sim-tool test-tool"><div class="sim-tool-head"><span class="set-card-ico">👥</span><div><b>테스트 참가자 만들기</b><small>임의의 참가자를 <b>실제 시트(Players)</b>에 넣어 승인·대진표 추첨·본인 수정 등을 시험해 봅니다. 닉네임은 '테스트01…', 소속 클럽은 '테스트', 전화번호는 010-0000-00xx로 들어가 실제 참가자와 구분됩니다.</small></div></div>
+ <div class="sim-tool-opts"><label class="sim-opt">인원 <input id="testCount" type="number" min="1" max="32" value="8" aria-label="테스트 참가자 수">명</label><label class="sim-opt"><input type="radio" name="testStatus" value="승인" checked> 승인 상태로 (공개 명단에 보임)</label><label class="sim-opt"><input type="radio" name="testStatus" value="대기"> 대기 상태로</label></div>
+ <div class="toolbar" style="margin:12px 0 0"><button class="btn" onclick="createTestPlayers()">➕ 테스트 참가자 만들기</button><button class="btn danger" onclick="removeTestPlayers()" ${n?'':'disabled'}>🗑 테스트 참가자 모두 삭제 (${n}명)</button></div>
+ <p class="muted" style="font-size:13px;margin:10px 0 0">⚠ 대회 공개 전 테스트가 끝나면 꼭 일괄 삭제해 주세요. 대진표를 만든 뒤라면 먼저 대진표를 초기화하세요.</p></div>`;
+}
+async function testBatch(label,items,fn){
+ if(busy){toast('이미 다른 작업을 처리하고 있습니다.');return}
+ busy=true;let done=0,fail=0;
+ try{for(const it of items){stage(label+' '+(done+fail+1)+' / '+items.length);try{await fn(it);done++}catch(e){fail++}}}
+ finally{busy=false;stage('')}
+ mutationRevision++;stage('화면을 갱신하고 있습니다.');try{await refresh(true)}catch(_){}stage('');
+ toast(label+' 완료: '+done+'명'+(fail?' · 실패 '+fail+'명':''));
+}
+function createTestPlayers(){
+ if(!token)return;
+ const n=Math.max(1,Math.min(32,Number($('testCount')?.value)||8));
+ const status=document.querySelector('input[name="testStatus"]:checked')?.value||'승인';
+ const existing=(admin?.players||[]).filter(isTestPlayer).map(p=>Number((p.nickname||'').replace(/\D/g,''))||0);
+ const start=Math.max(0,...existing)+1;
+ const fam='김이박최정강조윤장임',giv=['민준','서연','도윤','하은','지호','수아','현우','지민','건우','예린','태윤','채원'];
+ const items=Array.from({length:n},(_,i)=>{const k=start+i,no=String(k).padStart(2,'0');const paid=Math.random()<.6;
+  return {id:'',name:fam[Math.floor(Math.random()*fam.length)]+giv[Math.floor(Math.random()*giv.length)],nickname:'테스트'+no,phone:'010-0000-'+String(k).padStart(4,'0'),handicap:String(15+Math.floor(Math.random()*18)),club:TEST_CLUB,status,paymentStatus:paid?'완료':'미완료',depositorName:paid?'테스트입금':'',plannedPaymentDate:paid?'':'2026-12-20'}});
+ modal('👥 테스트 참가자 추가',`<div class="confirm-note">테스트 참가자 <b>${n}명</b>을 실제 시트에 <b>${status}</b> 상태로 추가합니다. 계속할까요?</div>`,async()=>{await testBatch('테스트 참가자 추가',items,p=>call('upsertPlayer',token,p))});const sb=document.querySelector('#modalForm button[type=submit]');if(sb)sb.textContent='추가하기';
+}
+function removeTestPlayers(){
+ if(!token)return;
+ const list=(admin?.players||[]).filter(isTestPlayer);
+ if(!list.length){toast('삭제할 테스트 참가자가 없습니다.');return}
+ if(db.matches.length&&db.matches.some(m=>list.some(p=>p.id===m.player1||p.id===m.player2))){toast('대진표에 테스트 참가자가 들어 있습니다. 먼저 대진표를 초기화해 주세요.');return}
+ modal('🗑 테스트 참가자 삭제',`<div class="confirm-note">테스트 참가자 <b>${list.length}명</b>(닉네임 '테스트…', 클럽 '테스트')을 시트에서 삭제합니다. 실제 참가자는 지워지지 않습니다.</div>`,async()=>{await testBatch('테스트 참가자 삭제',list,p=>call('removePlayer',token,p.id))});const sb=document.querySelector('#modalForm button[type=submit]');if(sb){sb.textContent='삭제하기';sb.classList.add('danger')}
 }
 function simToolCard(){
  const approved=(admin?.players||db.players||[]).filter(p=>!p.status||p.status==='승인').length;
