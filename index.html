@@ -640,6 +640,70 @@ body:not(.tournament-mode){
 .guide-tab[aria-selected=true],.guide-tab[aria-selected=true][data-color]{background:transparent!important;box-shadow:none!important;color:#fff!important}
 .guide-tab{transition:color .35s ease,background .25s!important}
 @media(prefers-reduced-motion:reduce){.nav-thumb,.g-thumb{transition:none}}
+.live-badge{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 11px;border-radius:999px;background:#e6f7f0;color:#167a5d;font-size:12px;font-weight:750}
+.live-badge i{width:8px;height:8px;border-radius:50%;background:#1fb487;animation:livePulse 1.6s ease-in-out infinite}
+:root[data-theme=dark] .live-badge{background:#163d34;color:#91ffd2}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(31,180,135,.5)}50%{box-shadow:0 0 0 5px rgba(31,180,135,0)}}
+@media(prefers-reduced-motion:reduce){.live-badge i{animation:none}}
+/* 대진표·경기 결과: 다른 화면과 같은 밝은 파스텔 톤 (어두운 모드는 기존 네온 유지) */
+body.tournament-mode .cap89-app>header{display:block!important}
+:root:not([data-theme=dark]) body.tournament-mode{background:radial-gradient(circle at 12% 18%,rgba(255,207,112,.45),transparent 28%),radial-gradient(circle at 88% 14%,rgba(127,216,201,.45),transparent 30%),radial-gradient(circle at 75% 82%,rgba(255,159,181,.28),transparent 28%),linear-gradient(135deg,#f8fbff 0%,#fffdf7 45%,#f8fffc 100%);background-attachment:fixed;color:var(--text)}
+:root:not([data-theme=dark]) .tour-page{min-height:auto;background:transparent;color:var(--text);padding:26px 0 10px}
+:root:not([data-theme=dark]) body.tournament-mode .tour-page{width:min(85%,1320px);margin:0 auto}
+@media(max-width:1050px){:root:not([data-theme=dark]) body.tournament-mode .tour-page{width:94%}}
+:root:not([data-theme=dark]) .tour-title{color:var(--text)}
+:root:not([data-theme=dark]) .tour-sub,:root:not([data-theme=dark]) .tour-note{color:var(--muted)}
+:root:not([data-theme=dark]) .tour-btn{background:rgba(255,255,255,.9);border:1px solid rgba(59,99,246,.16);color:#3d4a66;border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px -8px rgba(50,68,110,.3)}
+:root:not([data-theme=dark]) .tour-btn:hover{background:#eef2ff;color:var(--primary)}
+:root:not([data-theme=dark]) .tour-btn.primary{background:linear-gradient(135deg,#5b7cff,#3b63f6);border-color:transparent;color:#fff}
+:root:not([data-theme=dark]) .tour-btn.sim{background:#e9f8f3;color:#1f8a70;border-color:#bfe8da}
+:root:not([data-theme=dark]) .tour-btn.warning{background:#fff4e5;color:#b5651d;border-color:#f6d3a5}
+:root:not([data-theme=dark]) .tour-status,:root:not([data-theme=dark]) .tour-preview{background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--text);box-shadow:0 10px 26px -18px rgba(50,68,110,.4)}
+:root:not([data-theme=dark]) .tour-preview{border-style:dashed;border-color:#c9d5ee}
+:root:not([data-theme=dark]) .tour-sim-label{color:#a0621b;border-color:#f3c88a;background:#fff6e8}
+:root:not([data-theme=dark]) .tour-legend{color:var(--muted)}
+:root:not([data-theme=dark]) .tour-dot.done{background:#1fb487;box-shadow:0 0 0 3px #d7f3ea}:root:not([data-theme=dark]) .tour-dot.pending{background:#b9c4d9}:root:not([data-theme=dark]) .tour-dot.live{background:#f5a63c}:root:not([data-theme=dark]) .tour-dot.bye{background:#5aa0e0}
+:root:not([data-theme=dark]) .tour-track{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 34px -22px rgba(50,68,110,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+:root:not([data-theme=dark]) .tour-round-title{background:linear-gradient(135deg,#eef2ff,#e9f8f3);border:1px solid #dde5f7;color:#3b4f86;border-radius:999px}
+:root:not([data-theme=dark]) .tour-match{background:#fff;border:1px solid #e3e9f4;box-shadow:0 6px 18px -12px rgba(50,68,110,.35)}
+:root:not([data-theme=dark]) .tour-match.state-upcoming{background:#fff;border-color:#e3e9f4}
+:root:not([data-theme=dark]) .tour-match.state-ready{background:#f7f9ff;border-color:#c9d6fb}
+:root:not([data-theme=dark]) .tour-match.state-progress{background:#fffaf1;border-color:#f5c27a;box-shadow:0 0 0 3px #fdebd0}
+:root:not([data-theme=dark]) .tour-match.state-complete{background:#f4fcf8;border-color:#9fdcc5;box-shadow:0 0 0 3px #e0f5ec}
+:root:not([data-theme=dark]) .tour-match.state-bye{background:#f4f8fd;border-color:#c5dcf2}
+:root:not([data-theme=dark]) .tour-match-label{color:#7a879f}
+:root:not([data-theme=dark]) .state-complete .tour-match-state{color:#1a9a73}:root:not([data-theme=dark]) .state-ready .tour-match-state{color:#3b63f6}:root:not([data-theme=dark]) .state-upcoming .tour-match-state{color:#8a96ad}:root:not([data-theme=dark]) .state-progress .tour-match-state{color:#c97a1b}:root:not([data-theme=dark]) .state-bye .tour-match-state{color:#3d84c6}
+:root:not([data-theme=dark]) .tour-player{color:var(--text)}
+:root:not([data-theme=dark]) .tour-player+.tour-player{border-top-color:#eef1f7}
+:root:not([data-theme=dark]) .tour-player.win,:root:not([data-theme=dark]) .tour-match.state-complete .tour-player.win{color:#11795b;background:#dcf5ec;border-color:#a8e2cd;box-shadow:none}
+:root:not([data-theme=dark]) .tour-player.bye{color:#8a96ad}
+:root:not([data-theme=dark]) .tour-player .score{color:#5b6782}
+:root:not([data-theme=dark]) .tour-match button{background:#eef2ff;border:1px solid #d3ddfb;color:var(--primary);font-weight:700}
+:root:not([data-theme=dark]) .tour-match button:hover{background:#e2e9ff}
+:root:not([data-theme=dark]) .tour-stat.point{background:#eef1f7;color:#34405a}
+:root:not([data-theme=dark]) .tour-stat.run{background:#e2f6ee;color:#167a5d;border-color:#b5e5d3}
+:root:not([data-theme=dark]) .tour-stat.avg{background:#efecff;color:#5a4bb3;border-color:#d6cffa}
+:root:not([data-theme=dark]) .tour-champ{background:linear-gradient(135deg,#fff7e0,#ffeec4);border:1px solid #f1cf7a;color:#8a5a00;box-shadow:0 10px 26px -14px rgba(214,160,40,.6)}
+:root:not([data-theme=dark]) .tour-empty{color:var(--muted)}
+:root:not([data-theme=dark]) .tour-roster span{background:#fff;border:1px solid #dfe6f3;color:var(--text)}
+:root:not([data-theme=dark]) .tour-line-done{filter:none}
+:root:not([data-theme=dark]) .final-board{background:linear-gradient(135deg,#ffffff,#f3f6ff);border:1px solid var(--line);color:var(--text);box-shadow:0 14px 34px -22px rgba(50,68,110,.45)}
+:root:not([data-theme=dark]) .final-board h2{color:var(--text)}
+:root:not([data-theme=dark]) .final-rank{background:#fff;border:1px solid #e3e9f4}
+:root:not([data-theme=dark]) .final-rank:nth-child(1){background:linear-gradient(135deg,#fff7e0,#ffeec4);border-color:#f1cf7a}
+:root:not([data-theme=dark]) .final-rank:nth-child(2){background:linear-gradient(135deg,#f6f8fb,#e9eef5);border-color:#cfd8e6}
+:root:not([data-theme=dark]) .final-rank:nth-child(3){background:linear-gradient(135deg,#fff3ea,#fde2cf);border-color:#efc4a2}
+:root:not([data-theme=dark]) .final-rank strong{color:#b7791f}
+:root:not([data-theme=dark]) .final-extra{background:#f0faf6;border-color:#bfe6d6;color:var(--text)}
+:root:not([data-theme=dark]) .final-extra:nth-child(2){background:#f3f5ff;border-color:#d3dcfb}
+:root:not([data-theme=dark]) .final-extra strong{color:#167a5d}:root:not([data-theme=dark]) .final-extra:nth-child(2) strong{color:#3b4f86}
+:root:not([data-theme=dark]) .final-muted,:root:not([data-theme=dark]) .final-extra .run-round{color:var(--muted)}
+:root:not([data-theme=dark]) .final-extra .run-entry,:root:not([data-theme=dark]) .run-entry{border-bottom-color:#e6ecf5;color:var(--text)}
+:root:not([data-theme=dark]) .run-entry .run-round{color:var(--muted)}
+:root:not([data-theme=dark]) .run-entry .run-score{color:#c27a00}
+:root:not([data-theme=dark]) .run-entry.champion{background:#fff4d6;border-color:#f1cf7a}
+:root:not([data-theme=dark]) .final-extra .run-entry.champion{background:#fff4d6;border-color:#f1cf7a}
+:root:not([data-theme=dark]) .final-extra .run-score{color:#c27a00}:root:not([data-theme=dark]) .final-extra .average-score{color:#5a4bb3}
 </style><style>
 /* Lucian UX/UI Prompt #080 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#080
    첫 로딩 화면: 궤도 스피너(행성=3쿠션 공) + 차오르는 진행 막대. 색은 CAP89 토큰. */
@@ -1296,7 +1360,7 @@ function drawTourConnectors(){
    const x1=a.right,x2=b.left,y1=a.y,y2=tc.y,middle=x1+(x2-x1)/2;
    const isBye=m.winner&&[m.player1,m.player2].some(x=>String(x||'').startsWith('BYE_'));
    const done=!!m.winner;
-   const stroke=done?(isBye?'#73b5eb':'#15eca9'):'#56617b';
+   const stroke=document.documentElement.dataset.theme==='dark'?(done?(isBye?'#73b5eb':'#15eca9'):'#56617b'):(done?(isBye?'#5aa0e0':'#1fb487'):'#b9c4d9');
    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
    path.setAttribute('d',`M ${x1} ${y1} L ${middle} ${y1} L ${middle} ${y2} L ${x2} ${y2}`);
    path.setAttribute('stroke',stroke);path.setAttribute('stroke-width',done?'3':'1.5');
@@ -1395,7 +1459,7 @@ function bracket(showResults=false){
  const slotView=(pid,m,isFirst)=>{const win=m.winner===pid&&!!pid;const lose=m.winner&&pid&&pid!==m.winner;
  const bye=String(pid||'').startsWith('BYE_');const name=pid?displayName(pid):'진출 대기';const score=isFirst?m.score1:m.score2;
  return `<div data-position="${isFirst?'first':'second'}" class="tour-player ${win?'win':''} ${lose?'lose':''} ${bye?'bye':''}"><span class="tour-player-name">${E(name)}</span>${pid&&!bye?matchPlayerStats(m,isFirst):''}</div>`};
- return `<div class="tour-page"><div class="tour-head"><div><h1 class="tour-title">🏆 ${E(val('title'))} · 32강 대진표</h1><div class="tour-sub">단판 토너먼트 · 개인 핸디 · 핸디 시드 자동 배치</div></div><div class="tour-toolbar"><button class="tour-btn" onclick="nav('home')">⌂ HOME</button>${token?`<button class="tour-btn light" onclick="sampleRoster()">👥 참가자 불러오기</button><button class="tour-btn primary" onclick="askBracket('draw')">🎲 ${db.matches.length?'다시 배정':'추첨 배정'}</button><button class="tour-btn" onclick="askBracket('reset')">↺ 초기화</button><button class="tour-btn sim" onclick="startSimulation()">▶ 시뮬레이션</button>${simulation?`<button class="tour-btn" onclick="advanceSimulation()" ${simulation.complete?'disabled':''}>다음 경기</button><button class="tour-btn" onclick="autoSimulation()" ${simTimer||simulation.complete?'disabled':''}>전체 자동 진행</button><button class="tour-btn" onclick="toggleSimPause()">일시 정지</button><button class="tour-btn warning" onclick="stopSimulation()">시뮬레이션 종료</button>`:''}`:''}</div></div>
+ return `<div class="tour-page"><div class="tour-head"><div><h1 class="tour-title">🏆 ${E(val('title'))} · 32강 대진표</h1><div class="tour-sub">단판 토너먼트 · 개인 핸디 · 핸디 시드 자동 배치</div><div class="live-badge"><i aria-hidden="true"></i><span id="liveBadge">실시간 자동 갱신 중 (20초마다)</span></div></div><div class="tour-toolbar"><button class="tour-btn" onclick="nav('home')">⌂ HOME</button>${token?`<button class="tour-btn light" onclick="sampleRoster()">👥 참가자 불러오기</button><button class="tour-btn primary" onclick="askBracket('draw')">🎲 ${db.matches.length?'다시 배정':'추첨 배정'}</button><button class="tour-btn" onclick="askBracket('reset')">↺ 초기화</button><button class="tour-btn sim" onclick="startSimulation()">▶ 시뮬레이션</button>${simulation?`<button class="tour-btn" onclick="advanceSimulation()" ${simulation.complete?'disabled':''}>다음 경기</button><button class="tour-btn" onclick="autoSimulation()" ${simTimer||simulation.complete?'disabled':''}>전체 자동 진행</button><button class="tour-btn" onclick="toggleSimPause()">일시 정지</button><button class="tour-btn warning" onclick="stopSimulation()">시뮬레이션 종료</button>`:''}`:''}</div></div>
  <div class="tour-status"><span>경기 진행 <strong style="color:#a5b4fc">${completed} / 32</strong> · 참가 확정 <strong>${db.approvedCount}명</strong> · 부전승 <strong>${Math.max(0,32-db.approvedCount)}명</strong></span><span>${champion?'👑 우승 '+E(champion):'우승자 미정'}</span></div>
  ${awardsBoard(db.matches)}${simulation?.complete?simulatedMatchResults():''}${thirdMatchCard(slotView)}
  ${simulation?`<div class="tour-preview"><span class="tour-sim-label">🧪 시뮬레이션 ${simulation.complete?'완료':'진행 중'}</span>　가상 경기 ${simulation.step}회 진행 · 실제 Matches 데이터는 변경되지 않습니다.</div>`:''}
@@ -1406,11 +1470,30 @@ function bracket(showResults=false){
 function adminPage(){if(!token)return `<section class="section panel" style="max-width:460px;margin-left:auto;margin-right:auto"><h2>🔐 관리자 로그인</h2><form id="loginForm"><div class="field"><label for="pass">관리자 비밀번호</label><input id="pass" type="password" autocomplete="current-password" required></div><button type="submit" class="btn">로그인</button></form></section>`;return `<section class="section"><h2>⚙ 대회 관리자</h2><div class="grid">${infoCard('전체 신청',db.appliedCount+'명','mint',[])}${infoCard('참가 확정',db.approvedCount+'명','peach',[])}${infoCard('경기 수',db.matches.length+'경기','lav',[])}${infoCard('접수 상태',val('registrationOpen')==='TRUE'?'접수 중':'마감','pink',['registrationOpen'])}</div><div class="panel" style="margin-top:20px"><div class="toolbar"><button class="btn" onclick="openSettings()">✏️ 전체 대회 정보 수정</button><button class="btn secondary" onclick="playerEditor()">+ 선수 등록</button><button class="btn secondary" onclick="noticeEditor()">+ 공지 등록</button><button class="btn secondary" onclick="askBracket('draw')">🎲 대진표 추첨</button>${admin?.role==='admin'?'<button class="btn secondary" onclick="passwordEditor()">🔒 비밀번호 변경</button>':''}</div><p class="muted">다른 메뉴에서 선수 승인, 경기 기록 및 영역별 연필 수정을 진행할 수 있습니다.</p></div>${adminPlayers()}${adminNoticeList()}</section>`}
 function adminPlayers(){if(!token)return '';return `<section class="section panel"><h3>관리자 · 신청자 관리 (${admin?.players?.length||0}명)</h3>${(admin?.players||[]).map(p=>`<div class="rowitem"><div><strong>${E(p.nickname||p.name)}</strong> <span class="chip">${E(p.status)}</span><small>실명: ${E(p.name)}</small><small>핸디 ${E(p.handicap)} · ${E(p.phone)} · ${E(p.club)}</small><small>입금: ${E(p.paymentStatus||'미입력')}${p.paymentStatus==='완료'?' · 입금자 '+E(p.depositorName||'-'):' · 예정일 '+E(p.plannedPaymentDate||'-')}</small></div><div class="player-actions"><button class="btn sm secondary" onclick="messageEditor('${E(p.id)}')">✉ 문자</button><button class="btn sm secondary" onclick="playerEditor('${E(p.id)}')">✏️ 편집</button></div></div>`).join('')||'<p>아직 신청자가 없습니다.</p>'}</section>`}
 function adminNoticeList(){if(!token)return '';return `<section class="section panel"><h3>관리자 · 공지 관리</h3>${(admin?.notices||[]).map(n=>`<div class="rowitem"><span>${E(n.title)} <small>${n.visible==='TRUE'?'공개':'비공개'}</small></span><button class="btn sm secondary" onclick="noticeEditor('${E(n.id)}')">✏️ 편집</button></div>`).join('')||'<p>등록된 공지가 없습니다.</p>'}</section>`}
-function render(){if(!db)return;requestAnimationFrame(()=>{const th=document.querySelector('.nav-thumb');if(th&&!th.classList.contains('ready'))moveMenuThumb(false)});document.body.classList.toggle('tournament-mode',page==='bracket');document.body.classList.toggle('admin-on',!!token);$('adminbar').classList.toggle('hide',!token);$('app').innerHTML=({home,guide,apply:application,players,bracket,results:()=>bracket(true),admin:adminPage}[page]||home)();$('footerText').textContent=val('appName')+' · '+val('organizer');$('brandTitle').innerHTML=titleMarkup('appNameLine1','appNameLine2','appName');document.title=val('appName')||'비전 당구 클럽 동호인 대회';requestAnimationFrame(fitVisibleTitles);requestAnimationFrame(()=>moveMenuThumb(false));if(page==='bracket')requestAnimationFrame(()=>requestAnimationFrame(drawTourConnectors));}
+function render(){if(!db)return;requestAnimationFrame(()=>{const th=document.querySelector('.nav-thumb');if(th&&!th.classList.contains('ready'))moveMenuThumb(false);updateLiveBadge()});document.body.classList.toggle('tournament-mode',page==='bracket');document.body.classList.toggle('admin-on',!!token);$('adminbar').classList.toggle('hide',!token);$('app').innerHTML=({home,guide,apply:application,players,bracket,results:()=>bracket(true),admin:adminPage}[page]||home)();$('footerText').textContent=val('appName')+' · '+val('organizer');$('brandTitle').innerHTML=titleMarkup('appNameLine1','appNameLine2','appName');document.title=val('appName')||'비전 당구 클럽 동호인 대회';requestAnimationFrame(fitVisibleTitles);requestAnimationFrame(()=>moveMenuThumb(false));if(page==='bracket')requestAnimationFrame(()=>requestAnimationFrame(drawTourConnectors));}
 // 마지막으로 받은 공개 데이터를 브라우저에 저장해 두고, 다음 방문 때 먼저 보여 준 뒤 최신 데이터로 바꿉니다.
 const PUBLIC_SNAPSHOT_KEY='vision:public:v1',PUBLIC_SNAPSHOT_MAX_AGE=24*60*60*1000;
 function readPublicSnapshot(){try{const raw=localStorage.getItem(PUBLIC_SNAPSHOT_KEY);if(!raw)return null;const x=JSON.parse(raw);return x&&x.data&&Date.now()-x.savedAt<PUBLIC_SNAPSHOT_MAX_AGE?x.data:null}catch(_){return null}}
 function savePublicSnapshot(data){try{localStorage.setItem(PUBLIC_SNAPSHOT_KEY,JSON.stringify({savedAt:Date.now(),data}))}catch(_){}}
+// 대진표·경기 결과 화면을 보고 있으면 20초마다 조용히 새 결과를 확인합니다(바뀐 경우에만 다시 그림).
+let liveTimer=0,liveBusy=false,liveAt=0;
+async function liveRefresh(){
+  if(liveBusy||!db||document.hidden||busy||simulation)return;
+  if(page!=='results'&&page!=='bracket')return;
+  if(document.querySelector('#modalRoot .modalback')||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  liveBusy=true;const seq=refreshSequence;
+  try{const next=await call('getPublic');if(seq!==refreshSequence||!next)return;liveAt=Date.now();
+    if(JSON.stringify(next.matches)!==JSON.stringify(db.matches)||JSON.stringify(next.players)!==JSON.stringify(db.players)){
+      const tr=document.querySelector('.tour-track'),sl=tr?tr.scrollLeft:0,y=window.scrollY;
+      db=Object.assign({},db,next);if(token){try{admin=await call('getAdmin',token)}catch(_){}}savePublicSnapshot(next);render();
+      const tr2=document.querySelector('.tour-track');if(tr2)tr2.scrollLeft=sl;window.scrollTo(0,y);
+      toast('🔄 경기 결과가 업데이트되었습니다.');
+    }
+  }catch(_){}finally{liveBusy=false;updateLiveBadge()}
+}
+function updateLiveBadge(){const b=document.getElementById('liveBadge');if(b&&liveAt){const t=new Date(liveAt);b.textContent='실시간 자동 갱신 중 · '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+':'+String(t.getSeconds()).padStart(2,'0')+' 확인'}}
+liveTimer=setInterval(liveRefresh,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveRefresh()});
 let refreshSequence=0;async function refresh(strict=false){const sequence=++refreshSequence;let initial=!db;if(initial&&!token){const snap=readPublicSnapshot();if(snap){db=snap;render();firstLoad.complete();initial=false;}}if(initial)firstLoad.start();try{const [next,nextAdmin]=await Promise.all([call('getPublic'),token?call('getAdmin',token):Promise.resolve(null)]);if(sequence!==refreshSequence)return;db=next;admin=nextAdmin;savePublicSnapshot(next);render();if(initial)firstLoad.complete()}catch(e){if(sequence!==refreshSequence)return;if(initial)firstLoad.fail(e);if(strict)throw e;if(db){toast('화면 갱신에 실패했습니다. 다시 시도해 주세요.');return;}$('app').innerHTML=`<div class="empty">정보를 불러오지 못했습니다. ${E(e.message)}<br><button class="btn" onclick="refresh()">다시 시도</button></div>`}}
 function modal(title,content,onSubmit){closeModal();$('modalRoot').innerHTML=`<div class="modalback" id="backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle">${E(title)}</h2><button class="x" id="modalClose" aria-label="닫기">✕</button></div><form id="modalForm">${content}<div class="toolbar" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn secondary" id="cancelModal">닫기</button><button type="submit" class="btn">저장하기</button></div></form></div></div>`;$('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()});$('modalClose').onclick=closeModal;$('cancelModal').onclick=closeModal;if(typeof onSubmit!=='function'){$('modalForm').querySelector('button[type="submit"]').remove();}else $('modalForm').onsubmit=e=>submitModal(e,onSubmit);modalCloser=e=>{if(e.key==='Escape')closeModal()};document.addEventListener('keydown',modalCloser);focusFirstField('#modalForm')}
 function closeModal(){automaticFocusSequence++;if(modalCloser)document.removeEventListener('keydown',modalCloser);modalCloser=null;$('modalRoot').innerHTML=''}
